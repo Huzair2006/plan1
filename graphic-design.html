@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Design | Hafiz Uzair</title>
+    <meta name="description" content="Creative graphic design services by Hafiz Uzair - branding, marketing materials, and digital graphics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { primary: '#4A6073', charcoal: '#111111', softwhite: '#F8F9FA', metallic: '#A7B0B8' }, fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Montserrat', 'sans-serif'] } } } }
+    </script>
+    <style>
+        :root { --primary: #4A6073; --primary-light: #6B8A9E; --primary-dark: #2C3E50; --charcoal: #111111; --softwhite: #F8F9FA; --metallic: #A7B0B8; --warm-accent: #C4956A; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--softwhite); color: var(--charcoal); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+        .noise-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.015; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+        .ambient-orb { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; opacity: 0.12; animation: orbFloat 20s ease-in-out infinite; }
+        .ambient-orb:nth-child(1) { width: 600px; height: 600px; background: radial-gradient(circle, var(--primary-light), transparent); top: -200px; right: -200px; animation-delay: 0s; }
+        .ambient-orb:nth-child(2) { width: 500px; height: 500px; background: radial-gradient(circle, var(--warm-accent), transparent); bottom: -150px; left: -150px; animation-delay: -7s; opacity: 0.08; }
+        .ambient-orb:nth-child(3) { width: 400px; height: 400px; background: radial-gradient(circle, var(--primary), transparent); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -14s; opacity: 0.06; }
+        @keyframes orbFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(30px, -40px) scale(1.05); } 50% { transform: translate(-20px, 20px) scale(0.95); } 75% { transform: translate(40px, 30px) scale(1.02); } }
+        .glass { background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05); }
+        .glass-dark { background: rgba(17, 17, 17, 0.75); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); }
+        .dark-pattern { position: relative; }
+        .dark-pattern::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 80%, rgba(74, 96, 115, 0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(167, 176, 184, 0.05) 0%, transparent 50%); pointer-events: none; }
+        ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: var(--softwhite); } ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+        .hover-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px -15px rgba(74, 96, 115, 0.25); }
+        .btn-glow { position: relative; overflow: hidden; transition: all 0.3s; }
+        .btn-glow::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+        .btn-glow:hover::before { left: 100%; }
+        .line-draw { position: relative; }
+        .line-draw::after { content: ''; position: absolute; bottom: -10px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .line-draw:hover::after { width: 100%; }
+        .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--charcoal); z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s; }
+        .loader.hidden { opacity: 0; pointer-events: none; }
+        .loader-text { font-family: 'Montserrat', sans-serif; font-size: 2rem; color: white; letter-spacing: 0.5em; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .img-zoom-container:hover .img-zoom { transform: scale(1.05); }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); min-width: 280px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12); padding: 8px; opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 100; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .dropdown-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--charcoal); text-decoration: none; border-radius: 10px; transition: all 0.2s ease; }
+        .dropdown-menu a:hover { background: var(--primary); color: white; }
+        .dropdown-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(74, 96, 115, 0.1); display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+        .dropdown-menu a:hover .dropdown-icon { background: rgba(255, 255, 255, 0.2); }
+        .dropdown-text h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+        .dropdown-text p { font-size: 12px; color: var(--metallic); }
+        .dropdown-menu a:hover .dropdown-text p { color: rgba(255, 255, 255, 0.8); }
+        .dropdown-arrow { transition: transform 0.3s ease; }
+        .dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="noise-overlay"></div>
+    <div class="ambient-orb"></div>
+    <div class="ambient-orb"></div>
+    <div class="ambient-orb"></div>
+    <div class="loader" id="loader"><div class="loader-text" style="animation:none;opacity:1;"><div style="background:#F5F3EF;padding:16px 28px;border-radius:16px;display:inline-flex;box-shadow:0 10px 40px rgba(0,0,0,0.25);"><img src="logo.png" alt="Hafiz Uzair" style="height:84px;width:auto;max-width:240px;object-fit:contain;display:block;mix-blend-mode:multiply;"></div></div></div>
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass border-b border-white/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <a href="index.html" class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                        <img src="logo.png" alt="Hafiz Uzair - Creative Designer" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain block" style="mix-blend-mode:multiply;">
+                        <div class="leading-tight">
+                            <span class="font-heading font-bold text-lg sm:text-xl tracking-tight text-charcoal block">HAFIZ UZAIR</span>
+                            <span class="block text-[10px] sm:text-xs tracking-[0.25em]" style="color:#006BFF;">CREATIVE DESIGNER</span>
+                        </div>
+                    </a>
+                                        <div class="hidden md:flex items-center space-x-7">
+                        <a href="index.html#heroSection" class="text-charcoal/80 hover:text-primary transition-colors text-sm font-medium tracking-wide line-draw">Home</a>
+                        <a href="index.html#about" class="text-charcoal/80 hover:text-primary transition-colors text-sm font-medium tracking-wide line-draw">About</a>
+                        
+                        <!-- Services Dropdown -->
+                        <div class="dropdown">
+                            <a href="index.html#services" class="text-charcoal/80 hover:text-primary transition-colors text-sm font-medium tracking-wide line-draw flex items-center gap-1">
+                                Services
+                                <i data-lucide="chevron-down" class="w-4 h-4 dropdown-arrow"></i>
+                            </a>
+                            <div class="dropdown-menu">
+                                <a href="architectural-design.html">
+                                    <div class="dropdown-icon">
+                                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="dropdown-text">
+                                        <h4>Architectural Design</h4>
+                                        <p>Modern architectural concepts</p>
+                                    </div>
+                                </a>
+                                <a href="interior-design.html">
+                                    <div class="dropdown-icon">
+                                        <i data-lucide="sofa" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="dropdown-text">
+                                        <h4>Interior Design</h4>
+                                        <p>Stunning interior spaces</p>
+                                    </div>
+                                </a>
+                                <a href="3d-visualization.html">
+                                    <div class="dropdown-icon">
+                                        <i data-lucide="box" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="dropdown-text">
+                                        <h4>3D Visualization</h4>
+                                        <p>Photorealistic renders</p>
+                                    </div>
+                                </a>
+                                <a href="graphic-design.html">
+                                    <div class="dropdown-icon">
+                                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="dropdown-text">
+                                        <h4>Graphic Design</h4>
+                                        <p>Creative visual solutions</p>
+                                    </div>
+                                </a>
+                                <a href="web-ui-ux.html">
+                                    <div class="dropdown-icon">
+                                        <i data-lucide="layout" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="dropdown-text">
+                                        <h4>Web UI/UX Design</h4>
+                                        <p>Digital experiences</p>
+                                    </div>
+                                </a>
+                                <a href="video-editing.html">
+                                    <div class="dropdown-icon">
+                                        <i data-lucide="video" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="dropdown-text">
+                                        <h4>Video Editing</h4>
+                                        <p>Professional video production</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <a href="index.html#portfolio" class="text-charcoal/80 hover:text-primary transition-colors text-sm font-medium tracking-wide line-draw">Portfolio</a>
+                        <a href="index.html#contact" class="text-charcoal/80 hover:text-primary transition-colors text-sm font-medium tracking-wide line-draw">Contact</a>
+                        <a href="index.html#contact" class="bg-primary text-white px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide hover:bg-charcoal transition-all btn-glow ml-2">REQUEST CONSULTATION</a>
+                    </div>
+
+                    <button class="md:hidden text-charcoal" onclick="toggleMobileMenu()"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden hidden glass border-b border-white/20" id="mobileMenu">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html#about" class="block px-3 py-2 text-charcoal hover:bg-primary/10 rounded-lg">About</a>
+                <a href="architectural-design.html" class="block px-3 py-2 text-charcoal hover:bg-primary/10 rounded-lg">Architectural Design</a>
+                <a href="interior-design.html" class="block px-3 py-2 text-charcoal hover:bg-primary/10 rounded-lg">Interior Design</a>
+                <a href="3d-visualization.html" class="block px-3 py-2 text-charcoal hover:bg-primary/10 rounded-lg">3D Visualization</a>
+                <a href="graphic-design.html" class="block px-3 py-2 text-primary font-medium rounded-lg">Graphic Design</a>
+                <a href="web-ui-ux.html" class="block px-3 py-2 text-charcoal hover:bg-primary/10 rounded-lg">Web UI/UX</a>
+                <a href="video-editing.html" class="block px-3 py-2 text-charcoal hover:bg-primary/10 rounded-lg">Video Editing</a>
+                <a href="index.html#portfolio" class="block px-3 py-2 text-charcoal hover:bg-primary/10 rounded-lg">Portfolio</a>
+                <a href="index.html#contact" class="block px-3 py-2 text-primary font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <section class="relative h-[70vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1920&q=80" alt="Graphic Design" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/50 to-softwhite"></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="hero-content opacity-0">
+                <div class="inline-flex items-center gap-2 text-metallic font-medium mb-4"><div class="w-12 h-px bg-metallic"></div><span class="uppercase tracking-widest text-sm">Service</span><div class="w-12 h-px bg-metallic"></div></div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6">Graphic Design</h1>
+                <p class="text-xl text-white/80 max-w-2xl mx-auto">Creative visual solutions including branding, marketing materials, and digital graphics that make an impact.</p>
+            </div>
+        </div>
+    </section>
+    <section class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="overview-content opacity-0">
+                    <div class="inline-flex items-center gap-2 text-primary font-medium mb-4"><div class="w-12 h-px bg-primary"></div><span class="uppercase tracking-widest text-sm">Overview</span></div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-6">Visual Stories That Captivate</h2>
+                    <p class="text-lg text-charcoal/70 mb-6 leading-relaxed">Graphic design is the art of visual communication. I create compelling graphics that tell your brand's story, engage your audience, and leave lasting impressions.</p>
+                    <p class="text-lg text-charcoal/70 mb-8 leading-relaxed">From logos to complete brand identities, social media graphics to print materials, every design is crafted with purpose and creativity.</p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary"></i><span class="font-medium">Brand Identity</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary"></i><span class="font-medium">Marketing Materials</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary"></i><span class="font-medium">Social Media</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary"></i><span class="font-medium">Print Design</span></div>
+                    </div>
+                </div>
+                <div class="overview-image opacity-0">
+                    <div class="img-zoom-container rounded-2xl overflow-hidden shadow-2xl"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80" alt="Graphic Design Work" class="img-zoom w-full h-auto object-cover"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-24 lg:py-32 bg-charcoal dark-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 features-header opacity-0">
+                <div class="inline-flex items-center gap-2 text-metallic font-medium mb-4"><span class="uppercase tracking-widest text-sm">What I Offer</span><div class="w-12 h-px bg-metallic"></div></div>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Design Services</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card glass-dark p-8 rounded-2xl opacity-0"><div class="w-14 h-14 bg-primary/20 rounded-xl flex items-center justify-center mb-6"><i data-lucide="fingerprint" class="w-7 h-7 text-primary"></i></div><h3 class="text-xl font-bold text-white mb-3">Logo Design</h3><p class="text-metallic/80 text-sm leading-relaxed">Distinctive logos that capture your brand essence and stand the test of time.</p></div>
+                <div class="feature-card glass-dark p-8 rounded-2xl opacity-0"><div class="w-14 h-14 bg-primary/20 rounded-xl flex items-center justify-center mb-6"><i data-lucide="palette" class="w-7 h-7 text-primary"></i></div><h3 class="text-xl font-bold text-white mb-3">Brand Identity</h3><p class="text-metallic/80 text-sm leading-relaxed">Complete branding packages with guidelines, colors, and typography systems.</p></div>
+                <div class="feature-card glass-dark p-8 rounded-2xl opacity-0"><div class="w-14 h-14 bg-primary/20 rounded-xl flex items-center justify-center mb-6"><i data-lucide="file-text" class="w-7 h-7 text-primary"></i></div><h3 class="text-xl font-bold text-white mb-3">Print Materials</h3><p class="text-metallic/80 text-sm leading-relaxed">Brochures, business cards, flyers, and marketing collateral that impress.</p></div>
+                <div class="feature-card glass-dark p-8 rounded-2xl opacity-0"><div class="w-14 h-14 bg-primary/20 rounded-xl flex items-center justify-center mb-6"><i data-lucide="smartphone" class="w-7 h-7 text-primary"></i></div><h3 class="text-xl font-bold text-white mb-3">Social Media Graphics</h3><p class="text-metallic/80 text-sm leading-relaxed">Eye-catching posts, stories, and banners for all social platforms.</p></div>
+                <div class="feature-card glass-dark p-8 rounded-2xl opacity-0"><div class="w-14 h-14 bg-primary/20 rounded-xl flex items-center justify-center mb-6"><i data-lucide="presentation" class="w-7 h-7 text-primary"></i></div><h3 class="text-xl font-bold text-white mb-3">Presentation Design</h3><p class="text-metallic/80 text-sm leading-relaxed">Professional slide decks and presentations that communicate effectively.</p></div>
+                <div class="feature-card glass-dark p-8 rounded-2xl opacity-0"><div class="w-14 h-14 bg-primary/20 rounded-xl flex items-center justify-center mb-6"><i data-lucide="package" class="w-7 h-7 text-primary"></i></div><h3 class="text-xl font-bold text-white mb-3">Packaging Design</h3><p class="text-metallic/80 text-sm leading-relaxed">Product packaging that stands out on shelves and tells your brand story.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 process-header opacity-0">
+                <div class="inline-flex items-center gap-2 text-primary font-medium mb-4"><div class="w-12 h-px bg-primary"></div><span class="uppercase tracking-widest text-sm">My Process</span><div class="w-12 h-px bg-primary"></div></div>
+                <h2 class="text-4xl md:text-5xl font-bold text-charcoal mb-6">How I Work</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="process-step text-center opacity-0"><div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6"><span class="text-2xl font-bold text-primary">01</span></div><h3 class="text-xl font-bold text-charcoal mb-3">Brief</h3><p class="text-charcoal/70 text-sm">Understanding your brand, goals, and design requirements.</p></div>
+                <div class="process-step text-center opacity-0"><div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6"><span class="text-2xl font-bold text-primary">02</span></div><h3 class="text-xl font-bold text-charcoal mb-3">Research</h3><p class="text-charcoal/70 text-sm">Market research and competitive analysis for informed design.</p></div>
+                <div class="process-step text-center opacity-0"><div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6"><span class="text-2xl font-bold text-primary">03</span></div><h3 class="text-xl font-bold text-charcoal mb-3">Design</h3><p class="text-charcoal/70 text-sm">Creating concepts and refining based on your feedback.</p></div>
+                <div class="process-step text-center opacity-0"><div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6"><span class="text-2xl font-bold text-primary">04</span></div><h3 class="text-xl font-bold text-charcoal mb-3">Delivery</h3><p class="text-charcoal/70 text-sm">Final files in all formats ready for print and digital use.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="py-24 lg:py-32 bg-charcoal dark-pattern">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="cta-content opacity-0">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Elevate Your Brand?</h2>
+                <p class="text-xl text-metallic/80 mb-10">Let's create graphics that make your brand unforgettable.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="index.html#contact" class="bg-primary text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-white hover:text-charcoal transition-all btn-glow flex items-center justify-center gap-2">Get In Touch<i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+                    <a href="index.html#portfolio" class="glass text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-white/20 transition-all border border-white/30">View Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-charcoal text-white pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div><div class="flex items-center gap-3 mb-6"><div class="bg-ivory rounded-lg px-3 py-2 inline-flex items-center"><img src="logo.png" alt="Hafiz Uzair - Creative Designer" class="h-12 w-auto max-w-[200px] object-contain block" style="mix-blend-mode:multiply;"></div></div><p class="text-metallic/80 mb-6 leading-relaxed">Transforming ideas into impactful designs that leave a lasting impression.</p><div class="flex gap-4"><a href="https://www.instagram.com/uzair_muaviya" target="_blank" class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center hover:scale-110 transition-transform"><svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a href="https://www.facebook.com/share/1GpNvQcabG/" target="_blank" class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center hover:scale-110 transition-transform"><svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="mailto:alhafizuzair2006@gmail.com" class="w-10 h-10 rounded-full bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center hover:scale-110 transition-transform"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></a></div></div>
+                <div><h4 class="font-bold text-lg mb-6">Quick Links</h4><ul class="space-y-3"><li><a href="index.html#about" class="text-metallic/80 hover:text-primary transition-colors">About</a></li><li><a href="index.html#services" class="text-metallic/80 hover:text-primary transition-colors">Services</a></li><li><a href="index.html#portfolio" class="text-metallic/80 hover:text-primary transition-colors">Portfolio</a></li><li><a href="index.html#contact" class="text-metallic/80 hover:text-primary transition-colors">Contact</a></li></ul></div>
+                <div><h4 class="font-bold text-lg mb-6">Services</h4><ul class="space-y-3"><li><a href="architectural-design.html" class="text-metallic/80 hover:text-primary transition-colors">Architectural Design</a></li><li><a href="interior-design.html" class="text-metallic/80 hover:text-primary transition-colors">Interior Design</a></li><li><a href="3d-visualization.html" class="text-metallic/80 hover:text-primary transition-colors">3D Visualization</a></li><li><a href="graphic-design.html" class="text-metallic/80 hover:text-primary transition-colors">Graphic Design</a></li><li><a href="web-ui-ux.html" class="text-metallic/80 hover:text-primary transition-colors">Web UI/UX Design</a></li><li><a href="video-editing.html" class="text-metallic/80 hover:text-primary transition-colors">Video Editing</a></li></ul></div>
+                <div><h4 class="font-bold text-lg mb-6">Contact</h4><ul class="space-y-3 text-metallic/80"><li>Phone: +92 324 3396924</li><li>Email: alhafizuzair2006@gmail.com</li><li>Instagram: @uzair_muaviya</li></ul></div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center"><p class="text-metallic/60 text-sm">&copy; 2024 Hafiz Uzair. All rights reserved.</p></div>
+        </div>
+    </footer>
+    <script>
+        lucide.createIcons();
+        window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader').classList.add('hidden'); initAnimations(); }, 1000); });
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.to('.hero-content', { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', delay: 0.5 });
+            gsap.to('.overview-content', { opacity: 1, x: 0, duration: 0.8, scrollTrigger: { trigger: '.overview-content', start: 'top 80%' } });
+            gsap.to('.overview-image', { opacity: 1, x: 0, duration: 0.8, delay: 0.2, scrollTrigger: { trigger: '.overview-image', start: 'top 80%' } });
+            gsap.to('.features-header', { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: '.features-header', start: 'top 80%' } });
+            gsap.utils.toArray('.feature-card').forEach((card, i) => { gsap.to(card, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.1, scrollTrigger: { trigger: card, start: 'top 85%' } }); });
+            gsap.to('.process-header', { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: '.process-header', start: 'top 80%' } });
+            gsap.utils.toArray('.process-step').forEach((step, i) => { gsap.to(step, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.15, scrollTrigger: { trigger: step, start: 'top 85%' } }); });
+            gsap.to('.cta-content', { opacity: 1, y: 0, duration: 0.8, scrollTrigger: { trigger: '.cta-content', start: 'top 80%' } });
+        }
+    </script>
+</body>
+</html>
